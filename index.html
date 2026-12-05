@@ -220,7 +220,7 @@ a.href='tel:'+P.join('');a.textContent='Call '+P.join(' ');
 b.href='mailto:'+Q.join('@')+'?subject='+encodeURIComponent('Opportunity for '+ME.name);b.textContent='Email '+Q.join('@');
 a.onclick=function(e){e.preventDefault();var n=P.join('');if(isMob){launch('tel:'+n)}else{copyT(n);toast('Number copied: '+P.join(' ')+'. Call from your phone.')}};
 var sub=encodeURIComponent('Opportunity for '+ME.name),em=Q.join('@'),mt='mailto:'+em+'?subject='+sub,c2=$('cem2');
-c2.href=mt;c2.textContent='Open in my mail app (Outlook, Apple Mail)';c2.onclick=function(e){e.preventDefault();launch(mt)};
+c2.href=mt;c2.textContent='Open in my mail app (Outlook, Apple Mail)';c2.rel='noopener';c2.target=(window.top!==window)?'_blank':'_self';c2.onclick=function(){copyT(em);toast('Opening your mail app. If nothing opens, no mail app is set up on this device. Address copied.')};
 b.onclick=function(e){e.preventDefault();if(isMob){launch(mt)}else{openTab('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(em)+'&su='+sub)}copyT(em);toast(isMob?'Opening your mail app. Address copied too.':'Opening Gmail. Address copied too.')};
 lastF=document.activeElement;$('cm').classList.add('open');$('cm').setAttribute('aria-hidden','false');a.focus()}
 function closeContact(){var m=$('cm');if(!m.classList.contains('open'))return;m.classList.remove('open');m.setAttribute('aria-hidden','true');
